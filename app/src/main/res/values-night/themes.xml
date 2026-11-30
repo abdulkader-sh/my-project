@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- نفس Theme.HisnAlAdhkar، بخلفية نافذة كحلية داكنة بدل العاجية لتفادي وميض أبيض/فاتح
+         عند بدء التشغيل في الوضع الليلي قبل أن يرسم Compose الواجهة الفعلية. -->
+    <style name="Theme.HisnAlAdhkar" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#0F1B2D</item>
+    </style>
+</resources>

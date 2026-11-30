@@ -2,18 +2,20 @@ package com.hisnaladhkar.app.presentation.theme
 
 import androidx.compose.ui.graphics.Color
 
-// هوية "أزرق ليلي + فضي" التي اختارها صاحب المشروع
-val NavyPrimary = Color(0xFF1B2A4A)
-val NavyPrimaryContainer = Color(0xFF2A3F66)
-val SilverSecondary = Color(0xFFC7CDD6)
-val SilverSecondaryContainer = Color(0xFFDDE2E8)
+// هوية "زمردي + ذهبي + عاجي" الإسلامية الجديدة (استبدلت الكحلي/الفضي المسطّح السابق)
+val EmeraldPrimary = Color(0xFF1F5E4B)
+val EmeraldPrimaryContainer = Color(0xFFD9ECE3)
+val GoldSecondary = Color(0xFFC9A45C)
+val GoldSecondaryContainer = Color(0xFFF3E6C9)
 
-val LightBackground = Color(0xFFF5F6F8)
-val LightSurface = Color(0xFFFFFFFF)
-val LightOnBackground = Color(0xFF1A1C1E)
+val IvoryBackground = Color(0xFFFAF6EE)
+val IvorySurface = Color(0xFFFFFDF8)
+val WarmOnBackground = Color(0xFF1C2B22)
 
-val DarkBackground = Color(0xFF0E1524)
-val DarkSurface = Color(0xFF16233F)
-val DarkOnBackground = Color(0xFFE2E5EA)
+val NavyDarkBackground = Color(0xFF0F1B2D)
+val NavyDarkSurface = Color(0xFF17283F)
+val IvoryOnDarkBackground = Color(0xFFFAF6EE)
+val GoldDarkPrimary = Color(0xFFD4B570)
+val EmeraldDarkSecondary = Color(0xFF3F8F72)
 
-val ErrorColor = Color(0xFFB3261E)
+val ErrorColor = Color(0xFFB3261E) // يبقى كما كان — يُستخدم أيضاً للون قلب المفضّلة

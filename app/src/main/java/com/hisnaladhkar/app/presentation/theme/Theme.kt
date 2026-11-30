@@ -1,59 +1,58 @@
 package com.hisnaladhkar.app.presentation.theme
 
-import android.os.Build
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.foundation.isSystemInDarkTheme
 
 private val LightColors = lightColorScheme(
-    primary = NavyPrimary,
-    onPrimary = LightSurface,
-    primaryContainer = NavyPrimaryContainer,
-    secondary = SilverSecondary,
-    secondaryContainer = SilverSecondaryContainer,
-    background = LightBackground,
-    surface = LightSurface,
-    onBackground = LightOnBackground,
-    onSurface = LightOnBackground,
+    primary = EmeraldPrimary,
+    onPrimary = IvorySurface,
+    primaryContainer = EmeraldPrimaryContainer,
+    onPrimaryContainer = EmeraldPrimary,
+    secondary = GoldSecondary,
+    onSecondary = WarmOnBackground,
+    secondaryContainer = GoldSecondaryContainer,
+    onSecondaryContainer = WarmOnBackground,
+    background = IvoryBackground,
+    surface = IvorySurface,
+    onBackground = WarmOnBackground,
+    onSurface = WarmOnBackground,
     error = ErrorColor
 )
 
 private val DarkColors = darkColorScheme(
-    primary = SilverSecondary,
-    onPrimary = DarkBackground,
-    primaryContainer = NavyPrimaryContainer,
-    secondary = NavyPrimary,
-    secondaryContainer = DarkSurface,
-    background = DarkBackground,
-    surface = DarkSurface,
-    onBackground = DarkOnBackground,
-    onSurface = DarkOnBackground,
+    primary = GoldDarkPrimary,
+    onPrimary = NavyDarkBackground,
+    primaryContainer = NavyDarkSurface,
+    onPrimaryContainer = GoldDarkPrimary,
+    secondary = EmeraldDarkSecondary,
+    onSecondary = NavyDarkBackground,
+    secondaryContainer = NavyDarkSurface,
+    onSecondaryContainer = IvoryOnDarkBackground,
+    background = NavyDarkBackground,
+    surface = NavyDarkSurface,
+    onBackground = IvoryOnDarkBackground,
+    onSurface = IvoryOnDarkBackground,
     error = ErrorColor
 )
 
+/**
+ * الهوية "زمردي + ذهبي + عاجي" الإسلامية. لا تُستخدم الألوان الديناميكية لكل جهاز
+ * (Material You) عمداً، للحفاظ على هوية بصرية موحّدة بغضّ النظر عن خلفية هاتف المستخدم.
+ */
 @Composable
 fun HisnAlAdhkarTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    dynamicColor: Boolean = false, // نلتزم بهوية "أزرق ليلي + فضي" بدل الألوان الديناميكية لكل جهاز
     content: @Composable () -> Unit
 ) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
-        darkTheme -> DarkColors
-        else -> LightColors
-    }
+    val colorScheme = if (darkTheme) DarkColors else LightColors
 
     MaterialTheme(
         colorScheme = colorScheme,
         typography = AppTypography,
+        shapes = AppShapes,
         content = content
     )
 }
